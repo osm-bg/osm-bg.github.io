@@ -1,6 +1,5 @@
 import queryOverpass from '@derhuerst/query-overpass';
 
-
 class itemFilter {
     type: 'node' | 'way' | 'relation' | 'nwr' | 'nw'
     includeTags?: Record<string, string>
@@ -13,7 +12,23 @@ const overpassOptions = {
     endpoint: 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
 };
 
-export async function queryOverpassWithFilters(filters: itemFilter[], area: string = 'България'): Promise<any> {
+function roundToDigits(number: number, digits: number): number {
+    const factor = Math.pow(10, digits);
+    return Math.round(number * factor) / factor;
+}
+
+export function roundTo5Digits(number) {
+    return roundToDigits(number, 5);
+}
+
+export async function queryOverpassWithFilters(
+    filters: itemFilter[],
+    options: {
+        area?: string,
+        out?: string,
+        afterQuery?: string
+    } = { area: 'България', out: 'center'}
+): Promise<any> {
     const filterStrings: string[] = [];
     for (const filter of filters) {
         const includeTags = filter.includeTags?.map(([key, value]) => `["${key}"="${value}"]`).join('') || '';
@@ -22,16 +37,25 @@ export async function queryOverpassWithFilters(filters: itemFilter[], area: stri
         const excludeKeys = filter.excludeKeys?.map(key => `["${key}"!="${key}"]`).join('') || '';
         filterStrings.push(`${filter.type}(area.searchArea)${includeTags}${includeKeys}${excludeTags}${excludeKeys};`);
     }
+    if (!options.afterQuery) {
+        options.afterQuery = '';
+    }
     const query = `
         [out:json][timeout:25];
-        area["name"="${area}"]->.searchArea;
+        area["name"="${options.area}"]->.searchArea;
         (
             ${filterStrings.join('\n            ')}
         );
-        out center;
+        ${options.afterQuery}
+        out ${options.out};
     `;
     console.log(`Query: ${query}`);
-    return await queryOverpass(query, overpassOptions);
+    return await fetch(overpassOptions.endpoint, {
+        method: 'POST',
+        body: query,
+    })
+    .then(res => res.json())
+    .then(data => data.elements);
 }
 
 

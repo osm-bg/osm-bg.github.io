@@ -54,9 +54,7 @@ jobs:
         uses: dawidd6/action-download-artifact@v21
         with:
           name: waste-containers-data
-          github_token: ${{secrets.GITHUB_TOKEN}}
-          workflow_search: true
-          repo: osm-bg/qa-waste-containers
+          workflow: waste-containers.yaml
           path: src/routes/qa/waste-containers
 
       - name: Download rhm-sofia artifact
