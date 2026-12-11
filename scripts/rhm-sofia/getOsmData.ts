@@ -2,24 +2,24 @@ import { queryOverpassWithFilters } from '../utils.ts';
 import fs from 'fs';
 
 function getData() {
-    return queryOverpassWithFilters([
+    const filters = [
         {
             type: 'nwr',
-            includeTags: {
-                'tourism': 'artwork'
-            }
+            includeTags: [
+                [ 'tourism', 'artwork' ]
+            ]
         },
         {
             type: 'nwr',
-            includeTags: {
-                'historic': 'memorial'
-            }
+            includeTags: [
+                [ 'historic', 'memorial' ]
+            ]
         },
         {
             type: 'nwr',
-            includeTags: {
-                'historic': 'monument'
-            }
+            includeTags: [
+                [ 'historic', 'monument' ]
+            ]
         },
         {
             type: 'nwr',
@@ -27,7 +27,8 @@ function getData() {
                 'ref:BG:rhm_sofia'
             ]
         }
-    ]);
+    ];
+    return queryOverpassWithFilters(filters);
 }
 
 function parseData(data: any) {
