@@ -28,7 +28,7 @@ function getData() {
             ]
         }
     ];
-    return queryOverpassWithFilters(filters);
+    return queryOverpassWithFilters(filters, { area: 'Столична' });
 }
 
 function parseData(data: any) {
