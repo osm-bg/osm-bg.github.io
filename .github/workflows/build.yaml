@@ -65,7 +65,7 @@ jobs:
           path: src/data/rhm-sofia/
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
 
       - name: Install dependencies
         run: npm ci
@@ -74,10 +74,10 @@ jobs:
         run: npm run build-github
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'build/'
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
