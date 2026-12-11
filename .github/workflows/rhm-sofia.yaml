@@ -20,6 +20,8 @@ jobs:
 
       - name: Run build script
         run: npm run build-rhm-sofia
+        env:
+          OVERPASS_API_ENDPOINT: ${{ secrets.OVERPASS_API_ENDPOINT }}
 
       - name: Upload rhm-sofia artifact
         uses: actions/upload-artifact@v7
