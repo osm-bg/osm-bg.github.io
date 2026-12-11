@@ -20,6 +20,8 @@ jobs:
 
       - name: Run build script
         run: npm run build-waste-containers
+        env:
+          OVERPASS_API_ENDPOINT: ${{ secrets.OVERPASS_API_ENDPOINT }}
 
 
       - name: Upload waste-containers artifact
