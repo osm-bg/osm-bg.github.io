@@ -1,4 +1,4 @@
-import queryOverpassWithFilters from '../utils';
+import queryOverpassWithFilters from '../utils.ts';
 import fs from 'fs';
 
 function getData() {
