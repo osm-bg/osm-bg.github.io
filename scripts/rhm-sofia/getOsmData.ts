@@ -1,18 +1,33 @@
-import queryOverpass from '@derhuerst/query-overpass';
+import queryOverpassWithFilters from '../utils';
 import fs from 'fs';
 
 function getData() {
-    return queryOverpass(`
-        [out:json][timeout:25];
-        area["name"="Столична"]->.searchArea;
-        (
-            nwr["tourism"="artwork"](area.searchArea);
-            nwr["historic"="memorial"](area.searchArea);
-            nwr["historic"="monument"](area.searchArea);
-            nwr["ref:BG:rhm_sofia"](area.searchArea);
-        );
-        out center;
-    `);
+    return queryOverpassWithFilters([
+        {
+            type: 'nwr',
+            includeTags: {
+                'tourism': 'artwork'
+            }
+        },
+        {
+            type: 'nwr',
+            includeTags: {
+                'historic': 'memorial'
+            }
+        },
+        {
+            type: 'nwr',
+            includeTags: {
+                'historic': 'monument'
+            }
+        },
+        {
+            type: 'nwr',
+            includeKeys: [
+                'ref:BG:rhm_sofia'
+            ]
+        }
+    ]);
 }
 
 function parseData(data: any) {

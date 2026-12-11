@@ -23,6 +23,15 @@ export function roundTo5Digits(number) {
     return roundToDigits(number, 5);
 }
 
+async function executeOverpassQuery(query: string): Promise<any> {
+    return await fetch(overpassOptions.endpoint, {
+        method: 'POST',
+        body: query,
+    })
+    .then(res => res.json())
+    .then(data => data.elements);
+}
+
 export async function queryOverpassWithFilters(
     filters: itemFilter[],
     options: {
@@ -52,22 +61,18 @@ export async function queryOverpassWithFilters(
         out ${options.out};
     `;
     console.log(`Query: ${query}`);
-    return await fetch(overpassOptions.endpoint, {
-        method: 'POST',
-        body: query,
-    })
-    .then(res => res.json())
-    .then(data => data.elements);
+    return await executeOverpassQuery(query);
 }
 
 
 
-export async function queryOverpassWithCustomQuery(customQuery: string, area: string = 'България'): Promise<any> {
+
+export async function queryOverpassWithCustomQuery(customQuery: string, options: { area?: string } = {}): Promise<any> {
     const query = `
         [out:json][timeout:25];
-        area["name"="${area}"]->.searchArea;
+        area["name"="${options.area}"]->.searchArea;
         ${customQuery}
     `;
     console.log(`Query: ${query}`);
-    return await queryOverpass(query, overpassOptions);
+    return await executeOverpassQuery(query);
 }
