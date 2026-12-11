@@ -1,4 +1,4 @@
-name: Build RHM Sofia data
+name: Build Waste Containers data
 
 on:
   workflow_dispatch:
@@ -21,8 +21,9 @@ jobs:
       - name: Run build script
         run: npm run build-rhm-sofia
 
-      - name: Upload rhm-sofia artifact
+
+      - name: Upload waste-containers artifact
         uses: actions/upload-artifact@v7
         with:
-          name: rhm-sofia-data
-          path: src/data/rhm-sofia/osm-data.json
+          name: waste-containers-data
+          path: src/routes/qa/waste-containers/waste-containers.json
