@@ -27,7 +27,6 @@
     "url": "https://github.com/osm-bg/qa/issues"
   },
   "dependencies": {
-    "@derhuerst/query-overpass": "^2.0.1",
     "@sveltejs/adapter-static": "^3.0.10",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",

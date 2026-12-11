@@ -1,4 +1,3 @@
-import queryOverpass from '@derhuerst/query-overpass';
 import dotenv from 'dotenv';
 dotenv.config();
 
