@@ -10,6 +10,7 @@
     "build-github": "vite build",
     "build-milestones": "node ./scripts/milestones/getOsmData.ts",
     "build-rhm-sofia": "node ./scripts/rhm-sofia/getOsmData.ts",
+    "build-waste-containers": "node ./scripts/waste-containers/getOsmData.ts",
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
