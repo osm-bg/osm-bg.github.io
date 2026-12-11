@@ -1,4 +1,6 @@
 import queryOverpass from '@derhuerst/query-overpass';
+import dotenv from 'dotenv';
+dotenv.config();
 
 class itemFilter {
     type: 'node' | 'way' | 'relation' | 'nwr' | 'nw'
@@ -9,7 +11,7 @@ class itemFilter {
 }
 
 const overpassOptions = {
-    endpoint: 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+    endpoint: process.env.OVERPASS_API_ENDPOINT,
 };
 
 function roundToDigits(number: number, digits: number): number {

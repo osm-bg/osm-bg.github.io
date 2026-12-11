@@ -4,3 +4,4 @@ dist
 */**/*.json
 old-src
 build
+.env
