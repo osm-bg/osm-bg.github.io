@@ -1,8 +1,10 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import MapView from '/src/components/MapView.svelte';
+    import LastUpdate from '/src/components/LastUpdate.svelte';
 
     let mapComponent = null;
+    let lastUpdateDate = $state.raw(null);
 
     const colours = $state({
         'full_match': {
@@ -58,10 +60,12 @@
             }
         });
     });
-    function addMapMarker(match, map) {
+    let temp = [];
+    function addMapMarker(match) {
         let colour = colours.no_match;
         if (!match.osm && match.official) {
             colour = colours.not_on_osm;
+            temp.push(match);
         }
         else if (match.osm && !match.official) {
             if (match.osm.tags.wikidata) {
@@ -195,8 +199,9 @@
             }
         }
         for (const match of matches) {
-            addMapMarker(match, map);
+            addMapMarker(match);
         }
+        console.log('Matches:', temp.map(e => e.official));
         return matches;
     }
     let matches: any[] = $state([]);
@@ -212,7 +217,8 @@
             };
             return f;
         });
-        matches = findMatches(osmData, officialData, map);
+        matches = findMatches(osmData.data, officialData, map);
+        lastUpdateDate = osmData.pointInTime;
     });
 </script>
 
@@ -248,6 +254,7 @@
                     <td><strong>{Object.values(colours).reduce((acc, curr) => acc + curr.count, 0)}</strong></td>
                 </tr>
         </table>
+        <LastUpdate date={lastUpdateDate} />
     </div>
 </div>
 <hr>
