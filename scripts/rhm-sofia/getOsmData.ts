@@ -57,23 +57,21 @@ function parseData(data: any) {
     });
 }
 
-function run() {
-  return getData()
-    .then(parseData)
-    .then((data) => {
-        const outDir = 'src/data/rhm-sofia'
-        if (!fs.existsSync(outDir)) {
-          fs.mkdirSync(outDir, { recursive: true })
-        }
-        fs.writeFileSync(
-            `${outDir}/osm-data.json`,
-            JSON.stringify(data, null, 2)
-        )
-    })
-    .catch((err) => {
-      console.error(err)
-      process.exit(1)
-    })
+async function run() {
+    const rawData = await getData();
+    const parsedData = parseData(rawData);
+    const outDir = 'src/data/rhm-sofia'
+    if (!fs.existsSync(outDir)) {
+        fs.mkdirSync(outDir, { recursive: true })
+    }
+    const toWrite: OSMData = {
+        pointInTime: new Date().toISOString(),
+        data: parsedData
+    };
+    fs.writeFileSync(
+        `${outDir}/osm-data.json`,
+        JSON.stringify(toWrite, null, 2)
+    )
 }
 
 run();
